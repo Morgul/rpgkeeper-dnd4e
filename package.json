@@ -1,0 +1,26 @@
+{
+  "name": "rpgkeeper-dnd4e",
+  "version": "0.1.0",
+  "description": "A Dungeons and Dragons 4th Edition system for RPGKeeper.",
+  "main": "system.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "rpg",
+    "dnd4e",
+    "rpgkeeper"
+  ],
+  "author": "Christopher S. Case <chris.case@g33xnexus.com>",
+  "license": "MIT",
+  "dependencies": {
+    "async": "^0.9.0",
+    "thinky": "^1.1.1"
+  },
+  "devDependencies": {
+    "grunt": "^0.4.5",
+    "grunt-contrib-concat": "^0.4.0",
+    "grunt-contrib-less": "^0.11.2",
+    "grunt-contrib-watch": "^0.6.1"
+  }
+}
