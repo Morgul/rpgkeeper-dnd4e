@@ -34,6 +34,8 @@ function DnD4eCharacter($socket, $character)
 {
     this.$socket = $socket.channel('/dnd4e');
     this.$charService = $character;
+    this.$delta = {};
+    this.$remove = [];
 
     //XXX: DEBUGGING
     window.char = this;
@@ -47,8 +49,11 @@ function DnD4eCharacter($socket, $character)
     // Load any local-storage character we have.
     this.$$loadFromLocal();
 
-    // Merge in the system character from the database
-    _.merge(this, this.$charService.system);
+    if(!this._dirty)
+    {
+        // Merge in the system character from the database
+        _.merge(this, this.$charService.system);
+    } // end if
 } // end DnD4eCharacterService
 
 DnD4eCharacter.prototype = {
@@ -57,6 +62,16 @@ DnD4eCharacter.prototype = {
 // ---------------------------------------------------------------------------------------------------------------------
 // Internal API
 // ---------------------------------------------------------------------------------------------------------------------
+
+DnD4eCharacter.prototype.toJSON = function()
+{
+    return _.omit(this, [
+        'portrait',
+        'thumbnail',
+        'description',
+        'backstory'
+    ]);
+}; // end toJSON
 
 DnD4eCharacter.prototype.$$buildProperties = function()
 {
@@ -171,21 +186,19 @@ DnD4eCharacter.prototype.$$loadFromLocal = function()
 DnD4eCharacter.prototype.$$handleChanges = function(changes)
 {
     var self = this;
-    var delta = {};
-    var remove = [];
 
     changes.forEach(function(change)
     {
+        // Ignore special properties
+        if(change.name[0] == '$' || change.name == '_dirty')
+        {
+            return;
+        } // end if
+
         switch(change.type)
         {
             case 'add':
             case 'update':
-                // Ignore special properties
-                if(change.name[0] == '$')
-                {
-                    return;
-                } // end if
-
                 if(_.isArray(change.object))
                 {
                     var name;
@@ -199,7 +212,7 @@ DnD4eCharacter.prototype.$$handleChanges = function(changes)
 
                     var tmp = {};
                     tmp[name] = change.object;
-                    _.merge(delta, tmp);
+                    _.merge(self.$delta, tmp);
                     break;
                 }
                 else
@@ -213,11 +226,11 @@ DnD4eCharacter.prototype.$$handleChanges = function(changes)
                         defs[defName] = {};
                         defs[defName][change.name] = change.object[change.name];
 
-                        _.merge(delta, { defenses: defs });
+                        _.merge(self.$delta, { defenses: defs });
                     }
                     else
                     {
-                        delta[change.name] = change.object[change.name];
+                        self.$delta[change.name] = change.object[change.name];
                     } // end if
                 } // end if
                 break;
@@ -234,21 +247,17 @@ DnD4eCharacter.prototype.$$handleChanges = function(changes)
 
                 var tmp = {};
                 tmp[name] = change.object;
-                _.merge(delta, tmp);
+                _.merge(self.$delta, tmp);
                 break;
 
             case 'delete':
-                remove.push(change.name);
+                self.$remove.push(change.name);
                 break;
         } // end switch
     });
 
-    //TODO: Send a delta update over socket.io
-    console.log('delta:', delta);
-    console.log('remove:', remove);
-
     // We haven't synced to the database yet.
-    this.$dirty = true;
+    this._dirty = true;
 
     this.$syncLocal();
 }; // end $$handleChanges
@@ -264,9 +273,17 @@ DnD4eCharacter.prototype.$syncLocal = function()
 
 DnD4eCharacter.prototype.$save = function()
 {
-    this.$dirty = false;
+    this._dirty = false;
 
-    //TODO: Implement!
+    //TODO: Send a delta update over socket.io
+    if(!_.isEmpty(this.$delta) || !_.isEmpty(this.$remove))
+    {
+        console.log('delta:', this.$delta);
+        console.log('remove:', this.$remove);
+
+        this.$delta = {};
+        this.$remove = [];
+    } // end if
 }; // end $save
 
 // ---------------------------------------------------------------------------------------------------------------------
