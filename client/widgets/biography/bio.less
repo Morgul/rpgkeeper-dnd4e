@@ -1,0 +1,64 @@
+.formSize(@width) {
+    max-width: @width;
+
+    @media (max-width:600px) {
+        max-width: 100%;
+    }
+}
+
+#details-panel {
+    form {
+        .form-group {
+            width: 100%;
+            margin-bottom: 0;
+            display: inline-block !important;
+
+            & + .form-group {
+                margin-left: 5px;
+            }
+
+            &.name {
+                .formSize(250px);
+            }
+
+            &.paragon-path,
+            &.epic-destiny,
+            &.class {
+                .formSize(150px);
+            }
+
+            &.level {
+                .formSize(55px);
+            }
+
+            &.deity,
+            &.race {
+                .formSize(100px);
+            }
+
+            &.gender {
+                .formSize(75px);
+            }
+
+            &.alignment,
+            &.size {
+                .formSize(110px);
+            }
+
+            &.height,
+            &.weight {
+                .formSize(75px);
+            }
+
+            &.action-points,
+            &.power-points,
+            &.xp {
+                .formSize(80px);
+            }
+
+            .form-control {
+                width: 100%;
+            }
+        }
+    }
+}

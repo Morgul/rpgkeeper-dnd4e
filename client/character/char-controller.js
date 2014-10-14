@@ -4,12 +4,18 @@
 // @module char_controller.js
 // ---------------------------------------------------------------------------------------------------------------------
 
-function DnD4eCharController($scope, dnd4eChar)
+function DnD4eCharController($scope, models)
 {
+    $scope.base = models.base;
+    $scope.char = models.character;
 } // end DnD4eCharController
 
 // ---------------------------------------------------------------------------------------------------------------------
 
-angular.module('rpgkeeper.systems.controllers').directive('DnD4eCharController', ['$scope', 'dnd4eChar', DnD4eCharController]);
+angular.module('rpgkeeper.systems.controllers').controller('DnD4eCharController', [
+    '$scope',
+    'PageModelService',
+    DnD4eCharController
+]);
 
 // ---------------------------------------------------------------------------------------------------------------------

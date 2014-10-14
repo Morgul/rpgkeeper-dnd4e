@@ -5,7 +5,7 @@
 //----------------------------------------------------------------------------------------------------------------------
 
 var path = require('path');
-var SocketHandler = require('./lib/socket');
+var SocketHandler = require('./server/socket');
 
 //----------------------------------------------------------------------------------------------------------------------
 
@@ -43,6 +43,10 @@ function DnD4eSystem()
         {
             url: 'partials',
             path: path.join(__dirname, 'partials')
+        },
+        {
+            url: 'dist',
+            path: path.join(__dirname, 'dist')
         },
         {
             url: 'client',

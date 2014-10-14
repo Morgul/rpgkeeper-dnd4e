@@ -143,6 +143,8 @@ db.Character = thinky.createModel('Character', {
     level: { _type: Number, default: 1 },
     gender: { _type: String, default: "Other" },
     alignment: { _type: String, default: "Unaligned" },
+    height: String,
+    weight: String,
     deity: String,
     languages: {
         _type: Array,

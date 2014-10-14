@@ -7,8 +7,8 @@ module.exports = function(grunt)
     // Project configuration.
     grunt.initConfig({
         project: {
-            js: ['client/js/**/*.js', 'client/widgets/**/*.js', '!client/js/dnd4e.js'],
-            less: ['client/less/**/*.less', 'client/widgets/**/*.less']
+            js: ['client/**/*.js'],
+            less: ['client/**/*.less']
         },
         less: {
             min: {
@@ -17,14 +17,14 @@ module.exports = function(grunt)
                     compress: true
                 },
                 files: {
-                    'client/css/dnd4e.min.css': ['<%= project.less %>']
+                    'dist/css/dnd4e.min.css': ['<%= project.less %>']
                 }
             }
         },
         concat: {
             js: {
                 files: {
-                    'client/js/dnd4e.js': ['<%= project.js %>', '!client/js/dnd4e.js']
+                    'dist/js/dnd4e.js': ['<%= project.js %>', '!client/js/dnd4e.js']
                 }
             }
         },

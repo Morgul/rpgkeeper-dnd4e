@@ -1,0 +1,90 @@
+<div class="row">
+    <div class="col-xs-12">
+        <div id="details-panel" class="panel panel-default">
+            <div class="panel-heading">
+                <h3 class="panel-title"><i class="fa fa-file-text-o"></i> Details</h3>
+            </div>
+            <div class="panel-body">
+                <form class="form-inline" role="form">
+                    <div class="form-group name">
+                        <label class="sr-only" for="name">Character Name</label>
+                        <input type="text" class="form-control" id="name" placeholder="Character Name" ng-model="base.name">
+                        <p class="help-block">Character Name</p>
+                    </div>
+                    <div class="form-group class">
+                        <label class="sr-only" for="class">Class</label>
+                        <select class="form-control" id="class" ng-model="char.class" ng-options="class.name for class in classes">
+                            <option value="">Pick a class...</option>
+                        </select>
+                        <p class="help-block">Class</p>
+                    </div>
+                    <div class="form-group level">
+                        <label class="sr-only" for="level">Level</label>
+                        <input type="number" class="form-control" id="level" placeholder="1" ng-model="char.level">
+                        <p class="help-block">Level</p>
+                    </div>
+                    <div class="form-group race">
+                        <label class="sr-only" for="race">Race</label>
+                        <input type="text" class="form-control" id="race" placeholder="Race" ng-model="char.race">
+                        <p class="help-block">Race</p>
+                    </div>
+                    <div class="form-group gender">
+                        <label class="sr-only" for="gender">Gender</label>
+                        <select class="form-control" id="gender" ng-model="char.gender" ng-options="gender for gender in genderChoices"></select>
+                        <p class="help-block">Gender</p>
+                    </div>
+                    <div class="form-group size">
+                        <label class="sr-only" for="size">Size</label>
+                        <select class="form-control" id="size" ng-model="char.size" ng-options="size for size in sizeChoices"></select>
+                        <p class="help-block">Size</p>
+                    </div>
+                    <div class="form-group height">
+                        <label class="sr-only" for="race">Height</label>
+                        <input type="text" class="form-control" id="height" placeholder="Height" ng-model="char.height">
+                        <p class="help-block">Height</p>
+                    </div>
+                    <div class="form-group weight">
+                        <label class="sr-only" for="weight">Weight</label>
+                        <input type="text" class="form-control" id="weight" placeholder="Weight" ng-model="char.weight">
+                        <p class="help-block">Weight</p>
+                    </div>
+                    <div class="form-group deity">
+                        <label class="sr-only" for="deity">Deity</label>
+                        <input type="text" class="form-control" id="deity" placeholder="Deity" ng-model="char.deity">
+                        <p class="help-block">Deity</p>
+                    </div>
+                    <div class="form-group paragon-path">
+                        <label class="sr-only" for="paragonPath">Paragon Path</label>
+                        <input type="text" class="form-control" id="paragonPath" placeholder="Paragon Path" ng-model="char.paragonPath">
+                        <p class="help-block">Paragon Path</p>
+                    </div>
+                    <div class="form-group epic-destiny">
+                        <label class="sr-only" for="epicDestiny">Epic Destiny</label>
+                        <input type="text" class="form-control" id="epicDestiny" placeholder="Epic Destiny" ng-model="char.epicDestiny">
+                        <p class="help-block">Epic Destiny</p>
+                    </div>
+                    <div class="form-group alignment">
+                        <label class="sr-only" for="alignment">Alignment</label>
+                        <select class="form-control" id="alignment" ng-model="char.alignment" ng-options="alignment for alignment in alignmentChoices"></select>
+                        <p class="help-block">Alignment</p>
+                    </div>
+                    <div class="form-group xp">
+                        <label class="sr-only" for="xp">XP</label>
+                        <input type="number" class="form-control" id="xp" placeholder="1" ng-model="char.xp">
+                        <p class="help-block">XP</p>
+                    </div>
+                    <div class="form-group action-points">
+                        <label class="sr-only" for="actionPoints">Action Points</label>
+                        <input type="number" class="form-control" id="actionPoints" placeholder="1" ng-model="char.actionPoints">
+                        <p class="help-block">Action Points</p>
+                    </div>
+                    <div class="form-group power-points">
+                        <label class="sr-only" for="powerPoints">Power Points</label>
+                        <input type="number" class="form-control" id="powerPoints" placeholder="1" ng-model="char.powerPoints">
+                        <p class="help-block">Power Points</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

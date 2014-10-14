@@ -1,17 +1,17 @@
 .DS_Store
 
-# Pycharm artifacts
+# IntelliJ artifacts
 .idea
 
 # Less artifacts
-client/css/*.css
+dist/css/*.css
 
 # js artifacts
-client/js/systems.controllers.js
-client/js/systems.filters.js
-client/js/systems.widgets.js
-client/js/systems.templates.js
-client/js/client.templates.js
+dist/js/systems.controllers.js
+dist/js/systems.filters.js
+dist/js/systems.widgets.js
+dist/js/systems.templates.js
+dist/js/client.templates.js
 
 # db artifacts
 server/db/

@@ -80,6 +80,29 @@ function CharHandler(socket, user)
                     + error.stack || error.message || error.toString() });
             });
     }); // end 'get character'
+
+    socket.on('update character', function(character, callback)
+    {
+        callback = callback || function(){};
+
+        models.Character.get(character.baseChar).run()
+            .then(function(charModel)
+            {
+                if(character.user_id == user.email)
+                {
+                    charModel.merge(character);
+                    charModel.save().then(function()
+                    {
+                        callback();
+                    });
+                }
+                else
+                {
+                    console.error("Attempt to update character that does not belong to the user!");
+                    callback({ type: 'danger', message: "Attempt to update character that does not belong to the user!" });
+                } // end if
+            });
+    }); // end 'update character'
 } // end CharHandler
 
 //----------------------------------------------------------------------------------------------------------------------
