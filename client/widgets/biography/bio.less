@@ -6,58 +6,81 @@
     }
 }
 
-#details-panel {
-    form {
-        .form-group {
-            width: 100%;
-            margin-bottom: 0;
-            display: inline-block !important;
+#bio-page
+{
+    .table-layout {
+        display: table;
+        width: 100%;
+    }
 
-            & + .form-group {
-                margin-left: 5px;
-            }
+    .table-cell {
+        display: table-cell;
+        vertical-align: top;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
 
-            &.name {
-                .formSize(250px);
-            }
+    .portrait-column {
+        width: 360px;
 
-            &.paragon-path,
-            &.epic-destiny,
-            &.class {
-                .formSize(150px);
-            }
+        img {
+            margin-bottom: 10px;
+        }
+    }
 
-            &.level {
-                .formSize(55px);
-            }
-
-            &.deity,
-            &.race {
-                .formSize(100px);
-            }
-
-            &.gender {
-                .formSize(75px);
-            }
-
-            &.alignment,
-            &.size {
-                .formSize(110px);
-            }
-
-            &.height,
-            &.weight {
-                .formSize(75px);
-            }
-
-            &.action-points,
-            &.power-points,
-            &.xp {
-                .formSize(80px);
-            }
-
-            .form-control {
+    #details-panel {
+        form {
+            .form-group {
                 width: 100%;
+                margin-bottom: 0;
+                display: inline-block !important;
+
+                & + .form-group {
+                    margin-left: 5px;
+                }
+
+                &.name {
+                    .formSize(250px);
+                }
+
+                &.paragon-path,
+                &.epic-destiny,
+                &.class {
+                    .formSize(150px);
+                }
+
+                &.level {
+                    .formSize(55px);
+                }
+
+                &.deity,
+                &.race {
+                    .formSize(100px);
+                }
+
+                &.gender {
+                    .formSize(75px);
+                }
+
+                &.alignment,
+                &.size {
+                    .formSize(110px);
+                }
+
+                &.height,
+                &.weight {
+                    .formSize(75px);
+                }
+
+                &.action-points,
+                &.power-points,
+                &.xp {
+                    .formSize(80px);
+                }
+
+                .form-control {
+                    width: 100%;
+                }
             }
         }
     }

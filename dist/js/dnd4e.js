@@ -48,6 +48,30 @@ function BioPageFactory()
             "Evil",
             "Chaotic Evil"
         ];
+
+        $scope.chooseDropboxImage = function(type)
+        {
+            Dropbox.choose({
+                extensions: ["images"],
+                success: function(files)
+                {
+                    $scope.$apply(function()
+                    {
+                        // This is a little obnoxious. Dropbox does not support non-expiring direct links from their
+                        // chooser api, however, any file in dropbox can be directly linked to. The solution? Rewrite
+                        // the url. Thankfully their 'preview' url is almost exactly the same format as url we need.
+                        var link = files[0].link.replace('https://www.', 'https://dl.');
+                        $scope.base[type] = link;
+                    });
+                } // end success
+            });
+        }; // end chooseDropboxImage
+
+        $scope.clearDropboxImage = function(type)
+        {
+            $scope.base[type] = "";
+        }; // end clearDropboxImage
+
     } // end BioController
 
     return {
