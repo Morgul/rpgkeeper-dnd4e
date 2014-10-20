@@ -50,7 +50,6 @@ function RPPageFactory()
         {
             $scope.base[type] = "";
         }; // end clearDropboxImage
-
     } // end RPController
 
     return {

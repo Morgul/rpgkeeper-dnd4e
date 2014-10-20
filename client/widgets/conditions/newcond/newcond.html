@@ -1,0 +1,41 @@
+<div class="modal-header" xmlns="http://www.w3.org/1999/html">
+    <h3><i class="fa fa-stethoscope"></i> New Condition</h3>
+</div>
+<div class="modal-body" ng-init="newCond = {}">
+    <form>
+        <div class="form-group">
+            <label for="description">Description:</label>
+            <input id="description" type="text" class="form-control" placeholder="+1 to all Defenses" ng-model="newCond.description">
+        </div>
+        <div class="form-group">
+            <label for="duration">Duration:</label>
+            <div class="input-group">
+                <input id="duration" type="text" class="form-control" placeholder="till the end of the encounter" ng-model="newCond.duration">
+                <div class="input-group-btn" dropdown>
+                    <button type="button" class="btn btn-default dropdown-toggle">Common Durations <span class="caret"></span></button>
+                    <ul class="dropdown-menu" role="menu">
+                        <li>
+                            <a href="#" ng-click="newCond.duration = 'till the end of my next turn'" dropdown-toggle>
+                                till the end of my next turn
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" ng-click="newCond.duration = 'till the end of the enemy\'s next turn'" dropdown-toggle>
+                                till the end of the enemy's next turn
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" ng-click="newCond.duration = 'till the end of the encounter'" dropdown-toggle>
+                                till the end of the encounter
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<div class="modal-footer">
+    <button ng-click="$close(newCond)" class="btn btn-primary"><i class="fa fa-plus"></i> Add Condition</button>
+    <button ng-click="$dismiss('canceled')" class="btn btn-default"><i class="fa fa-undo"></i> Cancel</button>
+</div>

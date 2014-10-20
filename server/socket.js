@@ -4,8 +4,9 @@
 // @module socket.js
 //----------------------------------------------------------------------------------------------------------------------
 
-var CharHandler = require('./character_handler');
-var NotesHandler = require('./notes_handler');
+var CharHandler = require('./handlers/character');
+var CondHandler = require('./handlers/conditions');
+var NotesHandler = require('./handlers/notes');
 
 //----------------------------------------------------------------------------------------------------------------------
 
@@ -18,6 +19,7 @@ function SocketHandler(socketio)
 
         // Create our subhandlers
         var ch = new CharHandler(socket, user);
+        var cnh = new CondHandler(socket, user);
         var nh = new NotesHandler(socket, user);
     }); // end socketHandler.on('connection')
 } // end SocketHandler

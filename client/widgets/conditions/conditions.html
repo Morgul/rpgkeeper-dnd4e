@@ -1,0 +1,20 @@
+<div id="conditions" class="panel panel-default">
+    <div class="panel-heading">
+        <button class="close pull-right" title="Add Condition" ng-click="addCondition()">
+            <i class="fa fa-plus"></i>
+        </button>
+        <h3 class="panel-title"><i class="fa fa-stethoscope"></i> Conditions</h3>
+    </div>
+    <div ng-if="conditions && conditions.length == 0" class="panel-body">
+        <h4 class="text-center">No conditions.</h4>
+    </div>
+    <ul class="list-group">
+        <li class="list-group-item" ng-repeat="cond in conditions">
+            <button class="close pull-right" ng-click="removeCondition($index)">
+                <span aria-hidden="true">&times;</span><span class="sr-only">Remove Condition</span>
+            </button>
+            <div><b>{{ cond.description }}</b></div>
+            <div class="text-muted"><small>{{ cond.duration }}</small></div>
+        </li>
+    </ul>
+</div>
