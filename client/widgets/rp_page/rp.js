@@ -3,9 +3,9 @@
 //
 // @module bio.js
 // ---------------------------------------------------------------------------------------------------------------------
-function BioPageFactory()
+function RPPageFactory()
 {
-    function BioController($scope, $timeout)
+    function RPController($scope, $timeout)
     {
         $scope.genderChoices = [
             "Female",
@@ -51,17 +51,17 @@ function BioPageFactory()
             $scope.base[type] = "";
         }; // end clearDropboxImage
 
-    } // end BioController
+    } // end RPController
 
     return {
         restrict: 'E',
         scope: true,
-        templateUrl: '/systems/dnd4e/client/widgets/biography/bio.html',
-        controller: ['$scope', '$timeout', BioController]
+        templateUrl: '/systems/dnd4e/client/widgets/rp_page/rp.html',
+        controller: ['$scope', '$timeout', RPController]
     }
-} // end BioPageFactory
+} // end RPPageFactory
 // ---------------------------------------------------------------------------------------------------------------------
 
-angular.module('rpgkeeper.systems.widgets').directive('bioPage', [BioPageFactory]);
+angular.module('rpgkeeper.systems.widgets').directive('rpPage', [RPPageFactory]);
 
 // ---------------------------------------------------------------------------------------------------------------------
