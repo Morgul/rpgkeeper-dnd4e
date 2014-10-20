@@ -1,9 +1,9 @@
 <div class="panel panel-default notes-panel">
     <div class="panel-heading">
         <div class="btn-toolbar pull-right">
-            <button ng-hide="editing || isNew" class="btn btn-primary" ng-click="edit()"><i class="fa fa-edit"></i> Edit</button>
-            <button ng-show="editing && !isNew" class="btn btn-default" ng-click="cancel()"><i class="fa fa-revert"></i> Cancel</button>
-            <button ng-show="editing || isNew" class="btn btn-info" ng-click="save()"><i class="fa fa-save"></i> Save</button>
+            <button ng-hide="editing || isNew" class="close" title="Edit" ng-click="edit()"><i class="fa fa-edit"></i></button>
+            <button ng-show="editing && !isNew" class="close" title="Cancel" ng-click="cancel()"><i class="fa fa-undo"></i></button>
+            <button ng-show="editing || isNew" class="close" title="Save" ng-click="save()"><i class="fa fa-save"></i></button>
         </div>
         <h2 class="panel-title">&nbsp;</h2>
     </div>

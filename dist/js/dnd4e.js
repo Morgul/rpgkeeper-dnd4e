@@ -187,8 +187,11 @@ function NotesPageFactory(noteService)
             {
                 $scope.notes = notes || [];
 
-                // Always start on the first tab
-                $scope.notes[0].active = true;
+                if($scope.notes[0])
+                {
+                    // Always start on the first tab
+                    $scope.notes[0].active = true;
+                } // end if
             });
 
         //--------------------------------------------------------------------------------------------------------------
