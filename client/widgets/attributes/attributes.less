@@ -1,0 +1,75 @@
+//----------------------------------------------------------------------------------------------------------------------
+// Styles for the attributes directive
+//----------------------------------------------------------------------------------------------------------------------
+
+#attributes {
+    // Style number inputs in a more sane way.
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0; /* <-- Apparently some margin are still there even though it's hidden */
+    }
+
+    .attribute {
+        .modifiers {
+            margin-top: 8px;
+
+            .mod-text {
+                cursor: help;
+            }
+        }
+
+        .ability-control,
+        .ability-title {
+            display: inline-block;
+        }
+
+        .ability-control {
+            text-align: center;
+            width: 45px;
+            margin-right: 5px;
+        }
+
+        .skill {
+            height: 22px;
+
+            & > .close {
+                margin-left: 5px;
+                margin-top: 2px;
+            }
+
+            /*
+            .roll-widget {
+
+                .roll-btn,
+                .results {
+                    padding-top: 0;
+                    padding-bottom: 0;
+                }
+
+                .results {
+                    height: 22px !important;
+                }
+            }
+            */
+
+            .skill-name,
+            .badge,
+            .label {
+                margin-top: 3px;
+            }
+
+            .label {
+                margin-right: 10px;
+            }
+
+            & + .skill
+            {
+                margin-top: 5px;
+            }
+        }
+    }
+}
+
+//----------------------------------------------------------------------------------------------------------------------
+

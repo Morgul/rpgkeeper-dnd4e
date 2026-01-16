@@ -8,6 +8,19 @@ var thinky = require('thinky')({ db: 'rpgkeeper_dnd4e' });
 var db = { r: thinky.r, errors: thinky.Errors };
 
 //----------------------------------------------------------------------------------------------------------------------
+// Enums
+//----------------------------------------------------------------------------------------------------------------------
+
+var abilities = [
+    'strength',
+    'constitution',
+    'dexterity',
+    'intelligence',
+    'wisdom',
+    'charisma'
+];
+
+//----------------------------------------------------------------------------------------------------------------------
 
 db.Note = thinky.createModel('Note', {
     id: String,
@@ -156,7 +169,7 @@ db.Character = thinky.createModel('Character', {
     epicDestiny: String,
 
     //-----------------------------------------------------------
-    // Abilities
+    // Attributes
     //-----------------------------------------------------------
 
     abilities: {
@@ -166,6 +179,26 @@ db.Character = thinky.createModel('Character', {
         intelligence: { _type: Number, default: 10 },
         wisdom: { _type: Number, default: 10 },
         charisma: { _type: Number, default: 10 }
+    },
+
+    skills: {
+        _type: Array,
+        default: [],
+        schema: {
+            name: String,
+            ability: { _type: String, enum: abilities},
+            trained: { _type: Boolean, default: false },
+            armorPenalty: { _type: Number, default: 0 },
+            bonuses: {
+                _type: Object,
+                default: { feat: 0, racial: 0, misc: 0 },
+                schema: {
+                    feat: { _type: Number, default: 0 },
+                    racial: { _type: Number, default: 0 },
+                    misc: { _type: Number, default: 0 }
+                }
+            }
+        }
     },
 
     //-----------------------------------------------------------
@@ -230,7 +263,7 @@ db.Character = thinky.createModel('Character', {
 
 // Relations
 db.Character.hasMany(db.Condition, "conditions", "baseChar", "char_id");
-db.Character.hasMany(db.Skill, "skills", "baseChar", "char_id");
+//db.Character.hasMany(db.Skill, "skills", "baseChar", "char_id");
 db.Character.hasMany(db.FeatureReference, "features", "baseChar", "char_id");
 db.Character.hasMany(db.PowerReference, "powers", "baseChar", "char_id");
 db.Character.hasMany(db.Note, "notes", "baseChar", "char_id");

@@ -1,0 +1,31 @@
+<div id="attributes" class="row">
+    <div class="col-xs-12 col-md-12 col-lg-6 attribute" ng-repeat="ability in charSVC.abilities">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h3 class="panel-title pull-right modifiers">
+                    <span class="text-muted">
+                        <span class="mod-text" title="Modifier">
+                            <span ng-if="charSVC.calcAbilityMod(ability) >= 0">+</span>{{ charSVC.calcAbilityMod(ability) }}
+                        </span> /
+                        <span class="mod-text" title="Modifier + Half Level">
+                            <span ng-if="(10 + charSVC.calcAbilityMod(ability)) >= 0">+</span>{{ 10 + charSVC.calcAbilityMod(ability) }}
+                        </span>
+                    </span>
+                </h3>
+                <input id="ability-{{ability}}" type="number" class="form-control ability-control" ng-model="char.abilities[ability]">
+                <h3 class="panel-title ability-title">{{ ability | capitalize }}</h3>
+            </div>
+            <div class="panel-body">
+                <div class="skill" ng-repeat="skill in char.skills | filter:{'ability': ability}">
+                    <span class="badge">{{ charSVC.calcSkill(skill.name) }}</span>
+                    <span class="skill-name">
+                        {{ skill.name | capitalize }}
+                    </span>
+                    <button class="close"><i class="fa fa-edit"></i></button>
+                    <roll-btn class="pull-right" compact="true"></roll-btn>
+                    <span ng-if="skill.trained" class="label label-primary pull-right">Trained</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

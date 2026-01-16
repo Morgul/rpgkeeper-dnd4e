@@ -4,36 +4,7 @@
 // @module character_handler
 //----------------------------------------------------------------------------------------------------------------------
 
-var Promise = require('bluebird');
 var models = require('./../models');
-
-//----------------------------------------------------------------------------------------------------------------------
-
-function buildSkills(charID)
-{
-    var skillPromises = [];
-
-    // Create default skills
-    skillPromises.push(new models.Skill({ name: 'athletics', ability: 'strength', char_id: charID }).save());
-    skillPromises.push(new models.Skill({ name: 'endurance', ability: 'constitution', char_id: charID }).save());
-    skillPromises.push(new models.Skill({ name: 'acrobatics', ability: 'dexterity', char_id: charID }).save());
-    skillPromises.push(new models.Skill({ name: 'stealth', ability: 'dexterity', char_id: charID }).save());
-    skillPromises.push(new models.Skill({ name: 'thievery', ability: 'dexterity', char_id: charID }).save());
-    skillPromises.push(new models.Skill({ name: 'arcana', ability: 'intelligence', char_id: charID }).save());
-    skillPromises.push(new models.Skill({ name: 'history', ability: 'intelligence', char_id: charID }).save());
-    skillPromises.push(new models.Skill({ name: 'religion', ability: 'intelligence', char_id: charID }).save());
-    skillPromises.push(new models.Skill({ name: 'dungeoneering', ability: 'wisdom', char_id: charID }).save());
-    skillPromises.push(new models.Skill({ name: 'heal', ability: 'wisdom', char_id: charID }).save());
-    skillPromises.push(new models.Skill({ name: 'insight', ability: 'wisdom', char_id: charID }).save());
-    skillPromises.push(new models.Skill({ name: 'nature', ability: 'wisdom', char_id: charID }).save());
-    skillPromises.push(new models.Skill({ name: 'perception', ability: 'wisdom', char_id: charID }).save());
-    skillPromises.push(new models.Skill({ name: 'bluff', ability: 'charisma', char_id: charID }).save());
-    skillPromises.push(new models.Skill({ name: 'diplomacy', ability: 'charisma', char_id: charID }).save());
-    skillPromises.push(new models.Skill({ name: 'intimidate', ability: 'charisma', char_id: charID }).save());
-    skillPromises.push(new models.Skill({name: 'streetwise', ability: 'charisma', char_id: charID }).save());
-
-    return Promise.all(skillPromises);
-} // end buildSkills
 
 //----------------------------------------------------------------------------------------------------------------------
 
@@ -56,11 +27,6 @@ function CharHandler(socket, user)
                     char = new models.Character({ baseChar: charID });
                     char.user_id = user.email;
                     char.save()
-                        .then(function()
-                        {
-                            // Build our default skills
-                            return buildSkills(charID);
-                        })
                         .then(function()
                         {
                             callback(null, char);
